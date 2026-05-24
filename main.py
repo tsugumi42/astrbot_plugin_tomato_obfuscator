@@ -12,6 +12,7 @@ from astrbot.api.star import Context, Star, register
 
 from .errors import TomatoUserError
 from .tomato.service import process_image_bytes
+from .triggers import parse_tomato_trigger
 
 
 @register("astrbot_plugin_tomato_obfuscator", "local", "大番茄图片混淆和解密", "0.1.0")
@@ -41,6 +42,15 @@ class TomatoObfuscatorPlugin(Star):
     @filter.command("tomato_dec")
     async def decode_alias(self, event: AstrMessageEvent, password: str = ""):
         async for result in self._handle(event, "decrypt", password):
+            yield result
+
+    @filter.event_message_type(filter.EventMessageType.ALL)
+    async def on_keyword_message(self, event: AstrMessageEvent):
+        parsed = parse_tomato_trigger(event.message_str or "")
+        if not parsed:
+            return
+        action, password = parsed
+        async for result in self._handle(event, action, password):
             yield result
 
     async def _handle(self, event: AstrMessageEvent, action: str, password: str):
