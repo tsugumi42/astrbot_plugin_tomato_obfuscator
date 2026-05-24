@@ -20,6 +20,11 @@
     "type": "bool",
     "default": true
   },
+  "send_processing_status": {
+    "description": "开始处理图片前先发送处理状态。群聊优先表情回应，失败或私聊时发送文字。",
+    "type": "bool",
+    "default": true
+  },
   "custom_encrypt_keywords": {
     "description": "自定义混淆关键词，每行一个。整条消息完全匹配关键词时才触发。",
     "type": "string",

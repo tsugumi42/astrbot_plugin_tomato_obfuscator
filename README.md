@@ -37,6 +37,7 @@ QQ 小号 -> NapCat -> OneBot v11 反向 WebSocket -> AstrBot aiocqhttp 适配�
 - `max_file_size_mb`: 最大图片文件大小。
 - `png_info_mode`: PNG Info 文本块算法，支持 `new` 和 `old`。
 - `send_status_text`: 是否发送简短状态说明。
+- `send_processing_status`: 是否在开始处理前发送处理状态；群聊优先添加表情回应，私聊或回应失败时发送文字提示。
 - `custom_encrypt_keywords`: 自定义混淆关键词，每行一个。
 - `custom_decrypt_keywords`: 自定义解密关键词，每行一个。
 

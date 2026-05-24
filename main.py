@@ -15,6 +15,7 @@ from .image_refs import image_ref_from_component
 from .image_refs import image_ref_from_onebot_message
 from .image_refs import image_ref_from_raw
 from .image_refs import reply_id_from_components
+from .status import send_processing_status
 from .tomato.service import process_image_bytes
 from .triggers import parse_tomato_trigger
 
@@ -63,6 +64,9 @@ class TomatoObfuscatorPlugin(Star):
 
     async def _handle(self, event: AstrMessageEvent, action: str, password: str):
         try:
+            if bool(self._cfg("send_processing_status", True)):
+                action_text = "混淆" if action == "encrypt" else "解密"
+                await send_processing_status(event, f"已收到图片，正在{action_text}。")
             image_ref = await self._find_image_ref(event)
             if not image_ref:
                 raise TomatoUserError("没有找到图片。请把命令和图片放在同一条消息，或回复图片消息触发。")
