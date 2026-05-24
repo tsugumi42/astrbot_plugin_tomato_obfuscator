@@ -11,6 +11,10 @@ from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Context, Star, register
 
 from .errors import TomatoUserError
+from .image_refs import image_ref_from_component
+from .image_refs import image_ref_from_onebot_message
+from .image_refs import image_ref_from_raw
+from .image_refs import reply_id_from_components
 from .tomato.service import process_image_bytes
 from .triggers import parse_tomato_trigger
 
@@ -55,7 +59,7 @@ class TomatoObfuscatorPlugin(Star):
 
     async def _handle(self, event: AstrMessageEvent, action: str, password: str):
         try:
-            image_ref = self._find_image_ref(event)
+            image_ref = await self._find_image_ref(event)
             if not image_ref:
                 raise TomatoUserError("没有找到图片。请把命令和图片放在同一条消息，或回复图片消息触发。")
             data = await asyncio.to_thread(self._read_image_ref, image_ref)
@@ -81,42 +85,29 @@ class TomatoObfuscatorPlugin(Star):
         except TomatoUserError as exc:
             yield event.plain_result(str(exc))
 
-    def _find_image_ref(self, event: AstrMessageEvent) -> str:
-        for component in getattr(event.message_obj, "message", []):
-            ref = self._image_ref_from_component(component)
+    async def _find_image_ref(self, event: AstrMessageEvent) -> str:
+        components = list(getattr(event.message_obj, "message", []))
+        for component in components:
+            ref = image_ref_from_component(component)
             if ref:
                 return ref
         raw = getattr(event.message_obj, "raw_message", None)
-        return self._image_ref_from_raw(raw)
-
-    def _image_ref_from_component(self, component: object) -> str:
-        if component.__class__.__name__.lower() != "image":
+        ref = image_ref_from_raw(raw)
+        if ref:
+            return ref
+        reply_id = reply_id_from_components(components)
+        if not reply_id:
             return ""
-        return (
-            str(getattr(component, "url", "") or "")
-            or str(getattr(component, "file", "") or "")
-            or str(getattr(component, "path", "") or "")
-        )
-
-    def _image_ref_from_raw(self, raw: object) -> str:
-        if not isinstance(raw, dict):
+        bot = getattr(event, "bot", None)
+        if not bot:
             return ""
-        candidates = []
-        for key in ("reply", "source"):
-            value = raw.get(key)
-            if isinstance(value, dict):
-                candidates.append(value)
-        if isinstance(raw.get("message"), list):
-            candidates.append(raw)
-        for payload in candidates:
-            for segment in payload.get("message", []):
-                if not isinstance(segment, dict) or segment.get("type") != "image":
-                    continue
-                data = segment.get("data", {})
-                if isinstance(data, dict):
-                    ref = data.get("url") or data.get("file") or data.get("path")
-                    if ref:
-                        return str(ref)
+        try:
+            payload = await bot.call_action("get_msg", message_id=int(reply_id))
+        except Exception:
+            return ""
+        ref = image_ref_from_onebot_message(payload)
+        if ref:
+            return ref
         return ""
 
     def _read_image_ref(self, ref: str) -> bytes:
