@@ -1,38 +1,59 @@
 {
-  "max_pixels": {
-    "description": "最大处理像素数",
-    "type": "int",
-    "default": 8000000
+  "processing": {
+    "description": "处理",
+    "type": "object",
+    "items": {
+      "max_pixels": {
+        "description": "最大像素",
+        "type": "int",
+        "default": 8000000
+      },
+      "max_file_size_mb": {
+        "description": "最大大小MB",
+        "type": "int",
+        "default": 20
+      },
+      "png_info_mode": {
+        "description": "PNG算法",
+        "type": "string",
+        "options": ["new", "old"],
+        "default": "new"
+      }
+    }
   },
-  "max_file_size_mb": {
-    "description": "最大图片大小 MB",
-    "type": "int",
-    "default": 20
+  "reply": {
+    "description": "回复",
+    "type": "object",
+    "items": {
+      "send_status_text": {
+        "description": "结果文字",
+        "type": "bool",
+        "default": true
+      },
+      "send_processing_status": {
+        "description": "处理提示",
+        "type": "bool",
+        "hint": "开始处理前先回应。群聊优先表情，私聊用文字。",
+        "default": true
+      }
+    }
   },
-  "png_info_mode": {
-    "description": "PNG Info 算法",
-    "type": "string",
-    "options": ["new", "old"],
-    "default": "new"
-  },
-  "send_status_text": {
-    "description": "发送简短状态说明",
-    "type": "bool",
-    "default": true
-  },
-  "send_processing_status": {
-    "description": "开始处理图片前先发送处理状态。群聊优先表情回应，失败或私聊时发送文字。",
-    "type": "bool",
-    "default": true
-  },
-  "custom_encrypt_keywords": {
-    "description": "自定义混淆关键词，每行一个。整条消息完全匹配关键词时才触发。",
-    "type": "string",
-    "default": ""
-  },
-  "custom_decrypt_keywords": {
-    "description": "自定义解密关键词，每行一个。整条消息完全匹配关键词时才触发。",
-    "type": "string",
-    "default": ""
+  "keywords": {
+    "description": "关键词",
+    "type": "object",
+    "items": {
+      "custom_encrypt_keywords": {
+        "description": "混淆关键词",
+        "type": "string",
+        "hint": "单行填写，空格分隔。例如：打码 加密 处理。",
+        "default": ""
+      },
+      "custom_decrypt_keywords": {
+        "description": "解密关键词",
+        "type": "string",
+        "hint": "单行填写，空格分隔。例如：还原 恢复 解析。",
+        "default": ""
+      }
+    }
   }
 }

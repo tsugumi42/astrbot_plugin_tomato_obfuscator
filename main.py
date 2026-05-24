@@ -27,7 +27,12 @@ class TomatoObfuscatorPlugin(Star):
         self.config = config or {}
 
     def _cfg(self, key: str, default: Any) -> Any:
-        return self.config.get(key, default)
+        if key in self.config:
+            return self.config.get(key, default)
+        for group in self.config.values():
+            if isinstance(group, dict) and key in group:
+                return group.get(key, default)
+        return default
 
     @filter.command("番茄混淆")
     async def encode(self, event: AstrMessageEvent, password: str = ""):

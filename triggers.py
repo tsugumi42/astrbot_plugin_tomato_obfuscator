@@ -9,7 +9,7 @@ DEFAULT_DECRYPT_KEYWORDS = frozenset({"解密", "解码", "解析", "番茄解�
 
 def _normalize_custom_keywords(value: object) -> set[str]:
     if isinstance(value, str):
-        candidates: Iterable[object] = value.splitlines()
+        candidates: Iterable[object] = value.split()
     elif isinstance(value, Iterable):
         candidates = value
     else:
@@ -35,7 +35,7 @@ def _match_keywords(text: str, keywords: set[str], action: str) -> tuple[str, st
         if not text[len(keyword)].isspace():
             continue
         password = text[len(keyword) :].strip()
-        if password and len(password.split()) == 1:
+        if password and len(password.split()) == 1 and password.isdigit():
             return action, password
     return None
 
