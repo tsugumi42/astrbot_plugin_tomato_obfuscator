@@ -10,6 +10,7 @@ import astrbot.api.message_components as Comp
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Context, Star, register
 
+from .access_control import access_allowed
 from .errors import TomatoUserError
 from .image_refs import image_ref_from_component
 from .image_refs import image_ref_from_onebot_message
@@ -69,6 +70,15 @@ class TomatoObfuscatorPlugin(Star):
 
     async def _handle(self, event: AstrMessageEvent, action: str, password: str):
         try:
+            if not access_allowed(
+                event,
+                group_mode=str(self._cfg("group_mode", "all")),
+                group_ids=self._cfg("group_ids", ""),
+                private_mode=str(self._cfg("private_mode", "all")),
+                private_whitelist=self._cfg("private_whitelist", ""),
+                private_blacklist=self._cfg("private_blacklist", ""),
+            ):
+                return
             if bool(self._cfg("send_processing_status", True)):
                 action_text = "混淆" if action == "encrypt" else "解密"
                 await send_processing_status(event, f"已收到图片，正在{action_text}。")
