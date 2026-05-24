@@ -1,0 +1,1 @@
+"""AstrBot tomato obfuscator plugin."""

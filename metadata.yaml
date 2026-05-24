@@ -1,0 +1,9 @@
+name: astrbot_plugin_tomato_obfuscator
+display_name: 大番茄图片混淆
+desc: 在聊天中主动触发大番茄图片混淆/解密，适合降低 QQ 发图被识别或拦截的概率，优先适配 QQ 小号 + NapCat/OneBot v11。
+version: 0.1.0
+author: tsugumi42
+repo: "https://github.com/tsugumi42/astrbot_plugin_tomato_obfuscator"
+support_platforms:
+  - aiocqhttp
+astrbot_version: ">=4.16,<5"

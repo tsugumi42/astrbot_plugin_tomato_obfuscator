@@ -1,0 +1,23 @@
+{
+  "max_pixels": {
+    "description": "最大处理像素数",
+    "type": "int",
+    "default": 8000000
+  },
+  "max_file_size_mb": {
+    "description": "最大图片大小 MB",
+    "type": "int",
+    "default": 20
+  },
+  "png_info_mode": {
+    "description": "PNG Info 算法",
+    "type": "string",
+    "options": ["new", "old"],
+    "default": "new"
+  },
+  "send_status_text": {
+    "description": "发送简短状态说明",
+    "type": "bool",
+    "default": true
+  }
+}
