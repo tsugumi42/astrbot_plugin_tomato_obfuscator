@@ -37,6 +37,10 @@ QQ 小号 -> NapCat -> OneBot v11 反向 WebSocket -> AstrBot aiocqhttp 适配�
 - `max_file_size_mb`: 最大图片文件大小。
 - `png_info_mode`: PNG Info 文本块算法，支持 `new` 和 `old`。
 - `send_status_text`: 是否发送简短状态说明。
+- `custom_encrypt_keywords`: 自定义混淆关键词，每行一个。
+- `custom_decrypt_keywords`: 自定义解密关键词，每行一个。
+
+自定义关键词只做完整匹配，不会在一长串聊天文字里找关键词。比如配置了 `打码`，只有 `打码` 或 `打码 1234` 会触发，`帮我打码一下` 不会触发。
 
 ## 说明
 

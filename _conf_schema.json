@@ -19,5 +19,15 @@
     "description": "发送简短状态说明",
     "type": "bool",
     "default": true
+  },
+  "custom_encrypt_keywords": {
+    "description": "自定义混淆关键词，每行一个。整条消息完全匹配关键词时才触发。",
+    "type": "string",
+    "default": ""
+  },
+  "custom_decrypt_keywords": {
+    "description": "自定义解密关键词，每行一个。整条消息完全匹配关键词时才触发。",
+    "type": "string",
+    "default": ""
   }
 }

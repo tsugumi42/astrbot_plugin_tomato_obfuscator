@@ -50,7 +50,11 @@ class TomatoObfuscatorPlugin(Star):
 
     @filter.event_message_type(filter.EventMessageType.ALL)
     async def on_keyword_message(self, event: AstrMessageEvent):
-        parsed = parse_tomato_trigger(event.message_str or "")
+        parsed = parse_tomato_trigger(
+            event.message_str or "",
+            custom_encrypt_keywords=self._cfg("custom_encrypt_keywords", ""),
+            custom_decrypt_keywords=self._cfg("custom_decrypt_keywords", ""),
+        )
         if not parsed:
             return
         action, password = parsed
