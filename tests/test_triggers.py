@@ -9,6 +9,14 @@ def test_parse_plain_decrypt_keyword():
     assert parse_tomato_trigger("解密") == ("decrypt", "")
 
 
+def test_parse_plain_parse_keyword_as_decrypt():
+    assert parse_tomato_trigger("解析") == ("decrypt", "")
+
+
+def test_parse_parse_keyword_with_password():
+    assert parse_tomato_trigger("解析 1234") == ("decrypt", "1234")
+
+
 def test_parse_tomato_keyword_with_password():
     assert parse_tomato_trigger("番茄混淆 1234") == ("encrypt", "1234")
 
